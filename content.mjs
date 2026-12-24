@@ -104,7 +104,7 @@ export const cv = {
         "Система управления интернет-кафе в реальном времени: серверная часть и веб-интерфейс.",
         "A real-time internet café management system: backend and web interface.",
       ),
-      stack: "C#, ASP.NET Core, SignalR, SQL Server, React",
+      stack: "C#, ASP.NET Core, SignalR, SQL Server, Angular, WPF",
     },
     {
       company: t("QIWI Казахстан", "QIWI Kazakhstan"),
