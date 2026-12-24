@@ -15,12 +15,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%230b1315%22%2F%3E%3Cpath%20d%3D%22M5%208h10v4H5zM11%2014h11v4H11z%22%20fill%3D%22%236fd0cb%22%2F%3E%3Cpath%20d%3D%22M18%2020h9v4h-9z%22%20fill%3D%22%23ff8a4c%22%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="../home.css">
-<script>{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}</script>
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <script type="module" src="../home.js"></script>
 </head>
 <body>
 <div class="page">
-<nav class="bar"><a href="../" lang="en">English</a><button type="button" aria-label="Сменить тему"></button></nav>
+<nav class="bar"><a href="../" lang="en">English</a><button type="button" hidden aria-label="Сменить тему"></button></nav>
 <main>
 <header>
 <h1>Игорь Суслов</h1>
@@ -58,7 +58,7 @@
 <div class="body">
 <h3 class="role">Software Developer, контракт</h3>
 <p class="meta">апр. — авг. 2022, США, удалённо</p>
-<p class="intro">Перевод системы расчёта зарплаты с устаревшей платформы на современный .NET, интеграции со сторонними сервисами.</p>
+<p class="intro">Участвовал в переводе системы расчёта зарплаты на современный .NET и в интеграциях со сторонними сервисами.</p>
 
 <p class="stack">C#, .NET, SQL Server</p>
 </div>
@@ -68,7 +68,7 @@
 <div class="body">
 <h3 class="role">Senior .NET Developer, до апреля 2023 — Middle</h3>
 <p class="meta">окт. 2022 — июнь 2024, Атырау, удалённо</p>
-<p class="intro">Корпоративные системы крупной нефтедобывающей компании: HR-портал, платформа для службы безопасности, складской учёт. Проектировал микросервисы в Azure, корпоративную аутентификацию и разграничение доступа к данным, настраивал поставку в несколько сред.</p>
+<p class="intro">Внутренние системы крупной нефтедобывающей компании: HR-портал, платформа для службы безопасности, складской учёт. Проектировал микросервисы в Azure, корпоративную аутентификацию и разграничение доступа к данным, настраивал развёртывание в нескольких средах.</p>
 
 <p class="stack">C#, .NET, Azure (AKS, App Service, AD), RabbitMQ, MassTransit, SignalR, PostgreSQL</p>
 </div>
@@ -78,9 +78,9 @@
 <div class="body">
 <h3 class="role">Backend Developer, ведущий по B2C-домену</h3>
 <p class="meta">июнь 2024 — сейчас, Алматы</p>
-<p class="intro">Один из первых инженеров компании. Проектирую и развиваю ядро маркетплейса: весь путь покупателя от корзины до отзыва.</p>
-<ul>
-<li><strong>Архитектура.</strong> Заказы, платежи, остатки и доставка как единая система с согласованными данными.</li>
+<p class="intro">Один из первых инженеров компании. Проектирую и развиваю покупательскую часть маркетплейса: от корзины до отзыва.</p>
+<ul role="list">
+<li><strong>Архитектура.</strong> Заказы, платежи, остатки и доставка: границы доменов и согласованность данных между ними.</li>
 <li><strong>Разработка с ИИ-агентами.</strong> Выстроил среду, в которой код пишут агенты, а его корректность проверяют детерминированные инструменты: архитектурные правила, статический анализ, интеграционные и мутационные тесты.</li>
 <li><strong>Интеграции.</strong> Событийный обмен со складом и кабинетом продавца на Kafka.</li>
 <li><strong>API.</strong> Контракты для мобильных и веб-клиентов с обратной совместимостью.</li>

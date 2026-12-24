@@ -21,7 +21,7 @@ export const cv = {
 
   about: t(
     "Backend-инженер, в разработке с 2019 года. Специализируюсь на системах, где важны деньги, заказы и согласованность данных. Сейчас проектирую ядро маркетплейса и выстраиваю инженерную среду для разработки с ИИ-агентами.",
-    "Backend engineer, building software since 2019. I specialise in systems where money, orders and data consistency matter. Currently designing the core of a marketplace and the engineering environment for building it with AI agents.",
+    "Backend engineer, building software since 2019. I specialize in systems where money, orders and data consistency matter. Currently designing the core of a marketplace and the engineering environment for building it with AI agents.",
   ),
 
   jobs: [
@@ -32,15 +32,15 @@ export const cv = {
       from: "2024-06",
       place: t("Алматы", "Almaty"),
       intro: t(
-        "Один из первых инженеров компании. Проектирую и развиваю ядро маркетплейса: весь путь покупателя от корзины до отзыва.",
-        "One of the company's first engineers. I design and evolve the core of the marketplace: the whole customer journey from cart to review.",
+        "Один из первых инженеров компании. Проектирую и развиваю покупательскую часть маркетплейса: от корзины до отзыва.",
+        "One of the company's first engineers. I design and develop the customer side of the marketplace, from cart to review.",
       ),
       points: [
         [
           t("Архитектура.", "Architecture."),
           t(
-            "Заказы, платежи, остатки и доставка как единая система с согласованными данными.",
-            "Orders, payments, stock and delivery as one system with consistent data.",
+            "Заказы, платежи, остатки и доставка: границы доменов и согласованность данных между ними.",
+            "Orders, payments, stock and delivery: domain boundaries and data consistency across them.",
           ),
         ],
         [
@@ -54,7 +54,7 @@ export const cv = {
           t("Интеграции.", "Integrations."),
           t(
             "Событийный обмен со складом и кабинетом продавца на Kafka.",
-            "Event-driven exchange with the warehouse and seller platforms over Kafka.",
+            "Event-driven integration with the warehouse system and seller portal over Kafka.",
           ),
         ],
         [
@@ -69,14 +69,14 @@ export const cv = {
     },
     {
       company: t("Тенгизшевройл", "Tengizchevroil"),
-      role: t("Senior .NET Developer, до апреля 2023 — Middle", "Senior .NET Developer, Middle until April 2023"),
+      role: t("Senior .NET Developer, до апреля 2023 — Middle", "Senior .NET Developer, Mid-level until April 2023"),
       dates: t("окт. 2022 — июнь 2024", "Oct 2022 — Jun 2024"),
       from: "2022-10",
       to: "2024-06",
       place: t("Атырау, удалённо", "Atyrau, remote"),
       intro: t(
-        "Корпоративные системы крупной нефтедобывающей компании: HR-портал, платформа для службы безопасности, складской учёт. Проектировал микросервисы в Azure, корпоративную аутентификацию и разграничение доступа к данным, настраивал поставку в несколько сред.",
-        "Enterprise systems for a major oil producer: an HR portal, a security operations platform and warehouse accounting. Designed microservices on Azure, enterprise authentication and data access isolation, and set up delivery to multiple environments.",
+        "Внутренние системы крупной нефтедобывающей компании: HR-портал, платформа для службы безопасности, складской учёт. Проектировал микросервисы в Azure, корпоративную аутентификацию и разграничение доступа к данным, настраивал развёртывание в нескольких средах.",
+        "Internal systems for a major oil producer: an HR portal, a security operations platform and warehouse management. Designed microservices on Azure, enterprise authentication and data access isolation, and set up deployment pipelines for multiple environments.",
       ),
       stack: "C#, .NET, Azure (AKS, App Service, AD), RabbitMQ, MassTransit, SignalR, PostgreSQL",
     },
@@ -88,8 +88,8 @@ export const cv = {
       to: "2022-08",
       place: t("США, удалённо", "USA, remote"),
       intro: t(
-        "Перевод системы расчёта зарплаты с устаревшей платформы на современный .NET, интеграции со сторонними сервисами.",
-        "Moved a legacy payroll system to modern .NET and worked on third-party integrations.",
+        "Участвовал в переводе системы расчёта зарплаты на современный .NET и в интеграциях со сторонними сервисами.",
+        "Helped move a legacy payroll system to modern .NET and worked on third-party integrations.",
       ),
       stack: "C#, .NET, SQL Server",
     },
@@ -115,7 +115,7 @@ export const cv = {
       place: t("Алматы", "Almaty"),
       intro: t(
         "Библиотеки обмена данными с платёжной системой и подключение новых платёжных клиентов.",
-        "Client-server libraries for payment integrations and onboarding of payment clients.",
+        "Integration libraries for the payment platform and onboarding of new payment clients.",
       ),
       stack: "C#, .NET Framework",
     },
@@ -124,12 +124,12 @@ export const cv = {
   skills: [
     [t("Платформа", "Platform"), t("C#, .NET, ASP.NET Core, EF Core", "C#, .NET, ASP.NET Core, EF Core")],
     [t("Данные и обмен", "Data and messaging"), t("PostgreSQL, Redis, Kafka, RabbitMQ", "PostgreSQL, Redis, Kafka, RabbitMQ")],
-    [t("Эксплуатация", "Operations"), t("Docker, Kubernetes, GitLab CI, OpenTelemetry, Grafana", "Docker, Kubernetes, GitLab CI, OpenTelemetry, Grafana")],
+    [t("Инфраструктура", "Infrastructure"), t("Docker, Kubernetes, GitLab CI, OpenTelemetry, Grafana", "Docker, Kubernetes, GitLab CI, OpenTelemetry, Grafana")],
     [
       t("Качество", "Quality"),
       t(
-        "архитектурные и интеграционные тесты, Testcontainers, Stryker.NET, анализаторы Roslyn",
-        "architecture and integration tests, Testcontainers, Stryker.NET, Roslyn analyzers",
+        "Архитектурные и интеграционные тесты, Testcontainers, Stryker.NET, анализаторы Roslyn",
+        "Architecture and integration tests, Testcontainers, Stryker.NET, Roslyn analyzers",
       ),
     ],
   ],
@@ -139,7 +139,7 @@ export const cv = {
     [t("STEP IT Academy", "STEP IT Academy"), t("разработка программного обеспечения, 2018", "Software Development, 2018")],
   ],
 
-  languages: t("Русский — родной, английский — профессиональный рабочий", "Russian — native, English — professional working proficiency"),
+  languages: t("Русский — родной, английский — рабочий уровень", "Russian — native, English — professional working proficiency"),
 
   labels: {
     experience: t("Опыт", "Experience"),

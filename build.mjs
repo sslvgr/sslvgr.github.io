@@ -33,7 +33,7 @@ function renderCv(lang) {
 <div class="what">
 <div class="head"><h3>${T(j.company)}</h3><p class="role">${T(j.role)}</p></div>
 <p>${T(j.intro)}</p>
-${j.points ? `<ul>\n${j.points.map(([k, v]) => `<li><strong>${T(k)}</strong> ${T(v)}</li>`).join("\n")}\n</ul>` : ""}
+${j.points ? `<ul role="list">\n${j.points.map(([k, v]) => `<li><strong>${T(k)}</strong> ${T(v)}</li>`).join("\n")}\n</ul>` : ""}
 <p class="stack">${T(j.stack)}</p>
 </div>
 </article>`,
@@ -133,7 +133,7 @@ function renderHome(lang) {
 <h3 class="role">${T(j.role)}</h3>
 <p class="meta">${T(j.dates)}, ${T(j.place)}</p>
 <p class="intro">${T(j.intro)}</p>
-${j.points ? `<ul>\n${j.points.map(([k, v]) => `<li><strong>${T(k)}</strong> ${T(v)}</li>`).join("\n")}\n</ul>` : ""}
+${j.points ? `<ul role="list">\n${j.points.map(([k, v]) => `<li><strong>${T(k)}</strong> ${T(v)}</li>`).join("\n")}\n</ul>` : ""}
 <p class="stack">${T(j.stack)}</p>
 </div>
 </details>`;
@@ -157,12 +157,12 @@ ${j.points ? `<ul>\n${j.points.map(([k, v]) => `<li><strong>${T(k)}</strong> ${T
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${icon}">
 <link rel="stylesheet" href="${home.base}home.css">
-<script>{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}</script>
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <script type="module" src="${home.base}home.js"></script>
 </head>
 <body>
 <div class="page">
-<nav class="bar"><a href="${home.otherHref}" lang="${other}">${T(cv.labels.other)}</a><button type="button" aria-label="${T(cv.labels.theme)}"></button></nav>
+<nav class="bar"><a href="${home.otherHref}" lang="${other}">${T(cv.labels.other)}</a><button type="button" hidden aria-label="${T(cv.labels.theme)}"></button></nav>
 <main>
 <header>
 <h1>${T(cv.name)}</h1>

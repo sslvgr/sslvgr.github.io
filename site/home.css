@@ -12,6 +12,21 @@
   --time: 6.5rem;
 }
 
+/* Safari до 17.5 и Chrome до 123 не знают light-dark(): им достаётся светлая тема */
+@supports not (color: light-dark(red, red)) {
+  :root {
+    color-scheme: light;
+    --bg: #f3f6f6;
+    --panel: #ffffff;
+    --ink: #13201f;
+    --soft: #566664;
+    --line: #d5dedd;
+    --span: #7fb0ae;
+    --accent: #0b5c63;
+    --live: #d9541e;
+  }
+}
+
 :root[data-theme="light"] {
   color-scheme: light;
 }
@@ -340,7 +355,7 @@ details.live .track span::after {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
   .page {
     padding: 1.25rem 1.25rem 3rem;
   }
@@ -353,7 +368,7 @@ details.live .track span::after {
     inset: 2rem 0.5rem 0 0;
   }
 
-  .axis i:nth-of-type(even) {
+  .axis i:nth-of-type(even):not(.cursor) {
     font-size: 0;
   }
 
@@ -378,6 +393,13 @@ details.live .track span::after {
   .body {
     margin-left: 0;
     padding: 1rem 1.1rem 1.2rem;
+  }
+}
+
+/* Высокая контрастность убирает фон, а полосы — это только фон */
+@media (forced-colors: active) {
+  .track span {
+    forced-color-adjust: none;
   }
 }
 

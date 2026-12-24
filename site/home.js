@@ -3,16 +3,20 @@ const root = document.documentElement;
 const trace = document.querySelector(".trace");
 const { year, month, start } = trace.dataset;
 
-document.querySelector(".bar button").onclick = () => {
+const themeButton = document.querySelector(".bar button");
+themeButton.hidden = false;
+themeButton.onclick = () => {
   const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   root.dataset.theme = dark ? "light" : "dark";
-  localStorage.setItem("theme", root.dataset.theme);
+  try {
+    localStorage.setItem("theme", root.dataset.theme);
+  } catch {} // хранение запрещено — тема живёт до перезагрузки
 };
 
 // Сборка записывает длину шкалы на свой день; к моменту просмотра могли пройти месяцы.
 const [startYear, startMonth] = start.split("-").map(Number);
 const now = new Date();
-const total = (now.getFullYear() - startYear) * 12 + now.getMonth() + 1 - startMonth + 1;
+const total = (now.getUTCFullYear() - startYear) * 12 + now.getUTCMonth() + 1 - startMonth + 1;
 trace.style.setProperty("--total", total);
 for (const el of trace.querySelectorAll("[data-open-from]")) {
   const months = total - Number(el.dataset.openFrom);
@@ -24,6 +28,12 @@ for (const el of trace.querySelectorAll("[data-open-from]")) {
 
 const axis = trace.querySelector(".axis");
 const cursor = axis.querySelector(".cursor");
+for (let y = startYear + axis.children.length; y <= now.getUTCFullYear(); y++) {
+  const tick = document.createElement("i");
+  tick.textContent = y;
+  tick.style.setProperty("--at", (y - startYear) * 12 + 1 - startMonth);
+  cursor.before(tick);
+}
 const label = cursor.firstElementChild;
 const format = new Intl.DateTimeFormat(root.lang, { month: "short", year: "numeric" });
 

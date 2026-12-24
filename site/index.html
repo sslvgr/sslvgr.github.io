@@ -15,12 +15,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%230b1315%22%2F%3E%3Cpath%20d%3D%22M5%208h10v4H5zM11%2014h11v4H11z%22%20fill%3D%22%236fd0cb%22%2F%3E%3Cpath%20d%3D%22M18%2020h9v4h-9z%22%20fill%3D%22%23ff8a4c%22%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="home.css">
-<script>{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}</script>
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <script type="module" src="home.js"></script>
 </head>
 <body>
 <div class="page">
-<nav class="bar"><a href="ru/" lang="ru">Русский</a><button type="button" aria-label="Switch theme"></button></nav>
+<nav class="bar"><a href="ru/" lang="ru">Русский</a><button type="button" hidden aria-label="Switch theme"></button></nav>
 <main>
 <header>
 <h1>Igor Suslov</h1>
@@ -38,7 +38,7 @@
 <div class="body">
 <h3 class="role">Junior Software Developer</h3>
 <p class="meta">Feb — Oct 2019, Almaty</p>
-<p class="intro">Client-server libraries for payment integrations and onboarding of payment clients.</p>
+<p class="intro">Integration libraries for the payment platform and onboarding of new payment clients.</p>
 
 <p class="stack">C#, .NET Framework</p>
 </div>
@@ -58,7 +58,7 @@
 <div class="body">
 <h3 class="role">Software Developer, contract</h3>
 <p class="meta">Apr — Aug 2022, USA, remote</p>
-<p class="intro">Moved a legacy payroll system to modern .NET and worked on third-party integrations.</p>
+<p class="intro">Helped move a legacy payroll system to modern .NET and worked on third-party integrations.</p>
 
 <p class="stack">C#, .NET, SQL Server</p>
 </div>
@@ -66,9 +66,9 @@
 <details name="job">
 <summary class="row"><span class="name">Tengizchevroil</span><span class="track"><span style="--from:44;--to:65"></span></span><span class="time">1 yr 9 mo</span></summary>
 <div class="body">
-<h3 class="role">Senior .NET Developer, Middle until April 2023</h3>
+<h3 class="role">Senior .NET Developer, Mid-level until April 2023</h3>
 <p class="meta">Oct 2022 — Jun 2024, Atyrau, remote</p>
-<p class="intro">Enterprise systems for a major oil producer: an HR portal, a security operations platform and warehouse accounting. Designed microservices on Azure, enterprise authentication and data access isolation, and set up delivery to multiple environments.</p>
+<p class="intro">Internal systems for a major oil producer: an HR portal, a security operations platform and warehouse management. Designed microservices on Azure, enterprise authentication and data access isolation, and set up deployment pipelines for multiple environments.</p>
 
 <p class="stack">C#, .NET, Azure (AKS, App Service, AD), RabbitMQ, MassTransit, SignalR, PostgreSQL</p>
 </div>
@@ -78,11 +78,11 @@
 <div class="body">
 <h3 class="role">Backend Developer, technical owner of the B2C domain</h3>
 <p class="meta">Jun 2024 — present, Almaty</p>
-<p class="intro">One of the company's first engineers. I design and evolve the core of the marketplace: the whole customer journey from cart to review.</p>
-<ul>
-<li><strong>Architecture.</strong> Orders, payments, stock and delivery as one system with consistent data.</li>
+<p class="intro">One of the company's first engineers. I design and develop the customer side of the marketplace, from cart to review.</p>
+<ul role="list">
+<li><strong>Architecture.</strong> Orders, payments, stock and delivery: domain boundaries and data consistency across them.</li>
 <li><strong>Engineering with AI agents.</strong> Built a deterministic verification harness for agent-written code: architecture rules, static analysis, integration and mutation testing.</li>
-<li><strong>Integrations.</strong> Event-driven exchange with the warehouse and seller platforms over Kafka.</li>
+<li><strong>Integrations.</strong> Event-driven integration with the warehouse system and seller portal over Kafka.</li>
 <li><strong>APIs.</strong> Backward-compatible contracts for mobile and web clients.</li>
 </ul>
 <p class="stack">C#, .NET 10, ASP.NET Core, EF Core, PostgreSQL, Kafka, Redis, Kubernetes, OpenTelemetry, Grafana</p>
