@@ -93,14 +93,13 @@ const monthIndex = (ym) => {
   const [y, m] = ym.split("-").map(Number);
   return y * 12 + m - 1;
 };
-const jobsInOrder = [...cv.jobs].reverse();
-const start = jobsInOrder[0].from;
+const start = cv.jobs.at(-1).from;
 const offset = (ym) => monthIndex(ym) - monthIndex(start);
 const today = new Date().toISOString().slice(0, 7);
 const total = offset(today) + 1;
 
 const icon = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0b1315"/><path d="M5 8h10v4H5zM11 14h11v4H11z" fill="#6fd0cb"/><path d="M18 20h9v4h-9z" fill="#ff8a4c"/></svg>',
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0b1315"/><path d="M5 20h10v4H5zM11 14h11v4H11z" fill="#6fd0cb"/><path d="M18 8h9v4h-9z" fill="#ff8a4c"/></svg>',
 )}`;
 
 function duration(months, lang) {
@@ -123,7 +122,7 @@ function renderHome(lang) {
   const years = [];
   for (let y = Number(start.slice(0, 4)) + 1; offset(`${y}-01`) < total; y++) years.push(`<i style="--at:${offset(`${y}-01`)}">${y}</i>`);
 
-  const rows = jobsInOrder
+  const rows = cv.jobs
     .map((j) => {
       const from = offset(j.from);
       const to = j.to ? offset(j.to) + 1 : null;
@@ -185,16 +184,18 @@ ${rows}
 `;
 }
 
-// Картинка для превью ссылки: имя и те же полосы, 1200×630.
+// Картинка для превью ссылки, 1200×630: карьера снизу вверх, от первой работы к нынешней.
 function renderCard(lang) {
-  const bars = jobsInOrder
-    .map((j, n) => {
+  const rows = cv.jobs
+    .map((j) => {
       const left = (offset(j.from) / total) * 100;
-      const width = ((j.to ? offset(j.to) + 1 : total) / total) * 100 - left;
-      return `<i style="top:${n * 34}px;left:${left}%;width:${width}%;background:${j.to ? "#2f6f70" : "#ff8a4c"}"></i>`;
+      const right = ((j.to ? offset(j.to) + 1 : total) / total) * 100;
+      const name = left > 50 ? `right:${100 - left}%;text-align:right` : `left:${right}%`;
+      return `<div${j.to ? "" : ' class="live"'}><i style="left:${left}%;width:${right - left}%"></i><b style="${name}">${esc(j.company[lang])}</b></div>`;
     })
     .join("");
-  return `<!DOCTYPE html><meta charset="UTF-8"><style>*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;padding:84px 80px;background:#0b1315;color:#e6eeed;font-family:"Noto Sans",Arial,sans-serif;overflow:hidden}h1{font-size:112px;line-height:1;letter-spacing:-.035em}p{margin-top:26px;font-size:40px;font-weight:600;color:#6fd0cb}div{position:relative;margin-top:84px;height:170px}i{position:absolute;height:22px;border-radius:4px}</style><h1>${esc(cv.name[lang])}</h1><p>${esc(cv.title[lang])}</p><div>${bars}</div>`;
+  const years = `<p class="years"><span>${start.slice(0, 4)}</span><span>${today.slice(0, 4)}</span></p>`;
+  return `<!DOCTYPE html><meta charset="UTF-8"><style>*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;padding:64px 80px;background:#0b1315;color:#e6eeed;font-family:"Noto Sans",Arial,sans-serif;overflow:hidden}h1{font-size:104px;line-height:1;letter-spacing:-.035em}h1+p{margin:22px 0 56px;font-size:38px;font-weight:600;color:#6fd0cb}div{position:relative;height:44px}i{position:absolute;top:9px;height:26px;border-radius:4px;background:#2f6f70}b{position:absolute;padding:0 14px;font-size:24px;line-height:44px;font-weight:500;color:#a9bbb9;white-space:nowrap}.live i{background:#ff8a4c}.live b{color:#e6eeed;font-weight:700}.years{display:flex;justify-content:space-between;margin-top:12px;font-size:22px;color:#8fa3a1}</style><h1>${esc(cv.name[lang])}</h1><p>${esc(cv.title[lang])}</p>${rows}${years}`;
 }
 
 const chrome = process.env.CHROME ?? "google-chrome-stable";
